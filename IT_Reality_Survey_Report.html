@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Job Reality - Tamil Nadu Voices</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --secondary: #3498db;
+      --accent: #e74c3c;
+      --light: #ecf0f1;
+      --dark: #2c3e50;
+      --success: #27ae60;
+      --warning: #f39c12;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    .navbar {
+      background: linear-gradient(135deg, var(--primary), #1a2530);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    
+    .hero {
+      background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232c3e50"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%233498db" stroke-width="1" stroke-opacity="0.2"/></svg>');
+      background-size: cover;
+      padding: 100px 0;
+      color: white;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .hero p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto 30px;
+    }
+    
+    .highlight {
+      background: #e6f4ff;
+      border-left: 4px solid var(--secondary);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .card-hover {
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 100%;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    
+    .voice-card {
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+    }
+    
+    .voice-card:hover {
+      background-color: #f8f9fa;
+      transform: translateY(-5px);
+    }
+    
+    .survey-card {
+      border-top: 4px solid var(--secondary);
+    }
+    
+    .problem-card {
+      border-top: 4px solid var(--accent);
+    }
+    
+    .solution-card {
+      border-top: 4px solid var(--success);
+    }
+    
+    .section-title {
+      position: relative;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--secondary);
+      border-radius: 2px;
+    }
+    
+    .stat-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+      height: 100%;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 10px 0;
+    }
+    
+    .badge-custom {
+      padding: 8px 12px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary), #1a2530);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+      margin: 60px 0;
+      border-radius: 10px;
+    }
+    
+    .footer {
+      background: var(--dark);
+      color: white;
+      padding: 50px 0 20px;
+    }
+    
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      margin: 0 5px;
+      transition: all 0.3s;
+    }
+    
+    .social-icon:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+    
+    .tamil-text {
+      font-family: 'Latha', 'Nirmala UI', sans-serif;
+      font-size: 1.1rem;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+    
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    .chart-container {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .impact-section {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .impact-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%233498db" stroke-width="0.5" stroke-opacity="0.1"/></svg>');
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="fas fa-laptop-code me-2"></i>IT Job Reality
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#dashboard"><i class="fas fa-chart-bar me-1"></i> Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#voices"><i class="fas fa-microphone-alt me-1"></i> Voices</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#solutions"><i class="fas fa-lightbulb me-1"></i> Solutions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#action"><i class="fas fa-hands-helping me-1"></i> Take Action</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>IT Job Reality: Voice of Tamil Nadu Freshers</h1>
+      <p>Skill vs Degree - What's Missing in Our Education System?</p>
+      <div class="mt-4">
+        <a href="#dashboard" class="btn btn-primary btn-lg me-2 pulse">
+          <i class="fas fa-chart-pie me-1"></i> View Survey Results
+        </a>
+        <a href="#action" class="btn btn-outline-light btn-lg">
+          <i class="fas fa-bullhorn me-1"></i> Join the Movement
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="container mb-5">
+    <div class="row g-4">
+      <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+          <i class="fas fa-graduation-cap fa-2x text-primary"></i>
+          <div class="stat-number">72%</div>
+          <p>Unemployed Graduates in Tamil Nadu IT Sector</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+          <i class="fas fa-book fa-2x text-danger"></i>
+          <div class="stat-number">85%</div>
+          <p>Say Curriculum is Outdated</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+          <i class="fas fa-briefcase fa-2x text-warning"></i>
+          <div class="stat-number">64%</div>
+          <p>Faked Internships to Get Jobs</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+          <i class="fas fa-rupee-sign fa-2x text-success"></i>
+          <div class="stat-number">₹15K</div>
+          <p>Average Starting Salary for Freshers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Statement -->
+  <section class="container mb-5">
+    <div class="highlight">
+      <div class="d-flex align-items-center mb-2">
+        <i class="fas fa-exclamation-triangle fa-2x me-3 text-warning"></i>
+        <h3 class="mb-0">The Crisis in Tamil Nadu IT Education</h3>
+      </div>
+      <p class="lead mb-0">
+        Thousands of engineering graduates in Tamil Nadu are struggling to find jobs despite having degrees. 
+        The education system focuses on theoretical knowledge while industry demands practical skills. 
+        This gap leaves graduates unprepared for the job market, leading to unemployment and underemployment.
+      </p>
+    </div>
+  </section>
+
+  <!-- Dashboard Section -->
+  <section id="dashboard" class="container mb-5">
+    <h2 class="section-title"><i class="fas fa-chart-bar me-2"></i>Public Opinion Dashboard</h2>
+    
+    <div class="row mb-5">
+      <div class="col-md-6 mb-4">
+        <div class="chart-container">
+          <h4 class="text-center mb-4">Skill vs Degree Importance in IT Jobs</h4>
+          <canvas id="skillVsDegreeChart"></canvas>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="chart-container">
+          <h4 class="text-center mb-4">College's Role in Skill Development</h4>
+          <canvas id="collegeRoleChart"></canvas>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <div class="chart-container">
+          <h4 class="text-center mb-4">CGPA Importance in Hiring</h4>
+          <canvas id="cgpaImportanceChart"></canvas>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="chart-container">
+          <h4 class="text-center mb-4">Job Readiness After Graduation</h4>
+          <canvas id="jobReadinessChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voices Section -->
+  <section id="voices" class="container mb-5">
+    <h2 class="section-title"><i class="fas fa-microphone-alt me-2"></i>Questions Raised by Freshers</h2>
+    
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      <!-- Card 1 -->
+      <div class="col">
+        <div class="card card-hover voice-card problem-card">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-primary text-white rounded-circle p-3 me-3">
+                <i class="fas fa-question fa-2x"></i>
+              </div>
+              <h5 class="card-title mb-0">Why didn't we learn real-world skills in college?</h5>
+            </div>
+            <p class="card-text">"Our engineering course was 90% theory. We had outdated labs with equipment from the 1990s. How can we compete in a modern IT job market with such training?"</p>
+            <p class="tamil-text">"நாங்கள் ஏன் கல்லூரியில் நிஜ உலக திறன்களைக் கற்றுக்கொள்ளவில்லை?"</p>
+            <div class="mt-3">
+              <span class="badge bg-primary badge-custom">Rajesh, Chennai</span>
+              <span class="badge bg-warning badge-custom">Curriculum Gap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 2 -->
+      <div class="col">
+        <div class="card card-hover voice-card problem-card">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-danger text-white rounded-circle p-3 me-3">
+                <i class="fas fa-file-certificate fa-2x"></i>
+              </div>
+              <h5 class="card-title mb-0">Why are internships manipulated using others' names?</h5>
+            </div>
+            <p class="card-text">"I paid ₹8,000 for a fake internship certificate because my college didn't provide any real opportunities. Companies know this happens but still demand experience."</p>
+            <p class="tamil-text">"பயிற்சி மூலம் ஏன் மோசடி செய்யப்படுகிறது?"</p>
+            <div class="mt-3">
+              <span class="badge bg-primary badge-custom">Priya, Coimbatore</span>
+              <span class="badge bg-danger badge-custom">Lack of Exposure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class="col">
+        <div class="card card-hover voice-card problem-card">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-info text-white rounded-circle p-3 me-3">
+                <i class="fas fa-door-open fa-2x"></i>
+              </div>
+              <h5 class="card-title mb-0">Why aren't freshers given real chances?</h5>
+            </div>
+            <p class="card-text">"I've applied to 127 'fresher' positions that all required 2+ years experience. How can I get experience if no one gives me a chance?"</p>
+            <p class="tamil-text">"புதியவர்களுக்கு ஏன் வாய்ப்பு வழங்கப்படுவதில்லை?"</p>
+            <div class="mt-3">
+              <span class="badge bg-primary badge-custom">Karthik, Madurai</span>
+              <span class="badge bg-secondary badge-custom">Entry Barrier</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 4 -->
+      <div class="col">
+        <div class="card card-hover voice-card problem-card">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-success text-white rounded-circle p-3 me-3">
+                <i class="fas fa-rocket fa-2x"></i>
+              </div>
+              <h5 class="card-title mb-0">Why no startup support in colleges?</h5>
+            </div>
+            <p class="card-text">"I developed an app that could help farmers, but my college had no incubation center, no mentors, and no support system for student startups."</p>
+            <p class="tamil-text">"கல்லூரிகளில் ஸ்டார்ட்அப் ஆதரவு ஏன் இல்லை?"</p>
+            <div class="mt-3">
+              <span class="badge bg-primary badge-custom">Arun, Trichy</span>
+              <span class="badge bg-success badge-custom">Entrepreneurship</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions Section -->
+  <section id="solutions" class="container mb-5">
+    <h2 class="section-title"><i class="fas fa-lightbulb me-2"></i>Pathway to Solutions</h2>
+    
+    <div class="row g-4">
+      <!-- Solution 1 -->
+      <div class="col-md-4">
+        <div class="card card-hover solution-card">
+          <div class="card-body text-center">
+            <div class="bg-primary text-white rounded-circle p-4 mx-auto mb-4" style="width: 80px; height: 80px;">
+              <i class="fas fa-sync-alt fa-2x"></i>
+            </div>
+            <h4>Curriculum Reform</h4>
+            <p>Update syllabi every 2 years with industry input. Introduce 60% practical coursework and mandatory internships with real companies.</p>
+            <div class="mt-3">
+              <span class="badge bg-primary badge-custom">Government Action</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Solution 2 -->
+      <div class="col-md-4">
+        <div class="card card-hover solution-card">
+          <div class="card-body text-center">
+            <div class="bg-success text-white rounded-circle p-4 mx-auto mb-4" style="width: 80px; height: 80px;">
+              <i class="fas fa-handshake fa-2x"></i>
+            </div>
+            <h4>Industry-Academia Partnership</h4>
+            <p>Create mandatory collaboration programs where companies provide training, projects, and mentorship to students.</p>
+            <div class="mt-3">
+              <span class="badge bg-success badge-custom">Corporate Responsibility</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Solution 3 -->
+      <div class="col-md-4">
+        <div class="card card-hover solution-card">
+          <div class="card-body text-center">
+            <div class="bg-warning text-white rounded-circle p-4 mx-auto mb-4" style="width: 80px; height: 80px;">
+              <i class="fas fa-seedling fa-2x"></i>
+            </div>
+            <h4>Startup Ecosystem</h4>
+            <p>Establish incubators in every engineering college with funding, mentorship, and industry connections for student entrepreneurs.</p>
+            <div class="mt-3">
+              <span class="badge bg-warning badge-custom">Innovation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section id="action" class="cta-section">
+    <div class="container">
+      <h2 class="mb-4">Join the Movement for Educational Reform!</h2>
+      <p class="lead mb-5">Help us create real change in Tamil Nadu's education system to prepare students for the modern workforce.</p>
+      
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-hover">
+            <div class="card-body text-center">
+              <i class="fas fa-pen-fancy fa-3x text-primary mb-3"></i>
+              <h4>Sign the Petition</h4>
+              <p>Demand curriculum reform from the Education Ministry</p>
+              <button class="btn btn-outline-light">Add Your Signature</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-hover">
+            <div class="card-body text-center">
+              <i class="fas fa-share-alt fa-3x text-info mb-3"></i>
+              <h4>Share Your Story</h4>
+              <p>Help others understand the reality of IT education</p>
+              <button class="btn btn-outline-light">Submit Experience</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-hover">
+            <div class="card-body text-center">
+              <i class="fas fa-hands-helping fa-3x text-warning mb-3"></i>
+              <h4>Mentor Students</h4>
+              <p>Help bridge the gap by sharing your expertise</p>
+              <button class="btn btn-outline-light">Become a Mentor</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <h3><i class="fas fa-laptop-code me-2"></i>IT Job Reality</h3>
+          <p>Amplifying the voices of Tamil Nadu's graduates to create meaningful change in education and employment.</p>
+          <div class="mt-4">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+            <li><a href="#dashboard" class="text-white text-decoration-none">Survey Data</a></li>
+            <li><a href="#voices" class="text-white text-decoration-none">Voices</a></li>
+            <li><a href="#solutions" class="text-white text-decoration-none">Solutions</a></li>
+            <li><a href="#action" class="text-white text-decoration-none">Take Action</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Contact</h5>
+          <ul class="list-unstyled">
+            <li><i class="fas fa-envelope me-2"></i> contact@itjobreality.in</li>
+            <li><i class="fas fa-phone me-2"></i> +91 98765 43210</li>
+            <li><i class="fas fa-map-marker-alt me-2"></i> Chennai, Tamil Nadu</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="bg-light">
+      <div class="text-center py-3">
+        <p class="mb-0">© 2023 IT Job Reality - Voice of Tamil Nadu Freshers. All rights reserved.</p>
+        <p class="mb-0">"Education is not the learning of facts, but the training of the mind to think." - Albert Einstein</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Initialize Charts
+    document.addEventListener('DOMContentLoaded', function() {
+      // Skill vs Degree Chart
+      const skillVsDegreeChart = new Chart(document.getElementById('skillVsDegreeChart'), {
+        type: 'pie',
+        data: {
+          labels: ['Skill (திறன்)', 'Degree (பட்டம்)', 'Both'],
+          datasets: [{
+            label: 'Importance in IT',
+            data: [68, 15, 17],
+            backgroundColor: ['#28a745', '#007bff', '#ffc107']
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { position: 'bottom' },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `${context.label}: ${context.parsed}%`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // College Role Chart
+      const collegeRoleChart = new Chart(document.getElementById('collegeRoleChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Theory Focus', 'Outdated Tech', 'No Industry Exposure', 'Poor Labs', 'No Soft Skills'],
+          datasets: [{
+            label: 'Percentage',
+            data: [82, 78, 85, 73, 89],
+            backgroundColor: '#e74c3c'
+          }]
+        },
+        options: {
+          responsive: true,
+          indexAxis: 'y',
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              max: 100,
+              title: {
+                display: true,
+                text: 'Percentage of Students Reporting Issue'
+              }
+            }
+          }
+        }
+      });
+
+      // CGPA Importance Chart
+      const cgpaImportanceChart = new Chart(document.getElementById('cgpaImportanceChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Not Important', 'Somewhat Important', 'Very Important', 'Only for First Job'],
+          datasets: [{
+            label: 'CGPA Importance',
+            data: [25, 45, 15, 15],
+            backgroundColor: ['#6610f2', '#17a2b8', '#dc3545', '#ffc107']
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { 
+            legend: { position: 'bottom' },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `${context.label}: ${context.parsed}%`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Job Readiness Chart
+      const jobReadinessChart = new Chart(document.getElementById('jobReadinessChart'), {
+        type: 'radar',
+        data: {
+          labels: ['Technical Skills', 'Problem Solving', 'Communication', 'Teamwork', 'Industry Knowledge'],
+          datasets: [
+            {
+              label: 'College Training',
+              data: [30, 25, 20, 35, 15],
+              fill: true,
+              backgroundColor: 'rgba(231, 76, 60, 0.2)',
+              borderColor: 'rgb(231, 76, 60)',
+              pointBackgroundColor: 'rgb(231, 76, 60)'
+            },
+            {
+              label: 'Industry Requirements',
+              data: [85, 80, 75, 80, 70],
+              fill: true,
+              backgroundColor: 'rgba(46, 204, 113, 0.2)',
+              borderColor: 'rgb(46, 204, 113)',
+              pointBackgroundColor: 'rgb(46, 204, 113)'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            r: {
+              min: 0,
+              max: 100
+            }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
